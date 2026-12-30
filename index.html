@@ -193,7 +193,7 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
   const lista = [...JOGOS].sort((a, b) => b.atualizado.localeCompare(a.atualizado))
   const dia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d) }
   const liso = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  const sit = j => `<span class="sit ${{ 'Em testes': 'testes', 'No Discord': 'discord' }[j.situacao] ?? ''}">${j.situacao}</span>`
+  const sit = j => `<span class="sit ${{ 'Em testes': 'testes', 'No Discord': 'discord' }[j.situacao] ?? ''}">${j.situacao}${j.versao ? ` (${j.versao})` : ''}</span>`
 
   // capas e filtros
   $('genero').insertAdjacentHTML('beforeend', [...new Set(JOGOS.map(j => j.genero))].sort((a, b) => a.localeCompare(b, 'pt')).map(g => `<option>${g}</option>`).join(''))

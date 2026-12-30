@@ -1,5 +1,5 @@
 // Os jogos do catálogo. Para atualizar o site, mude só este arquivo.
-// "atualizado" decide a ordem na página. "situacao" pode ser: No ar, Em testes ou No Discord.
+// "atualizado" decide a ordem na página. "situacao" pode ser: No ar, Em testes ou No Discord. "versao" é opcional e aparece entre parênteses ao lado da situação.
 const JOGOS = [
   {
     id: 'maracutaia', nome: 'Maracutaia', completo: 'Maracutaia: A Mata Encantada',
@@ -51,10 +51,10 @@ const JOGOS = [
   },
   {
     id: 'batida', nome: 'Batida Capixaba', completo: 'Batida Capixaba: A Promessa',
-    genero: 'Ritmo', situacao: 'Em testes', atualizado: '2026-12-27',
+    genero: 'Ritmo', situacao: 'No ar', versao: 'versão antiga', atualizado: '2026-12-27',
     jogadores: '1',
     texto: 'O congo capixaba em cinco pistas: tambor, casaca, chocalho, canto e cuíca. A campanha tem sete atos e acompanha Kaê, Mada e o avô até a festa. Tem desafios fora da campanha e textos em nove idiomas.',
-    status: 'Completo, ainda sem lançamento.',
+    status: 'A versão antiga está no ar. A nova está completa, ainda sem lançamento.',
     falta: 'Testes no celular e no Switch, e a publicação da versão nova.',
     link: 'https://batida-capixaba.onrender.com/', botao: 'Jogar a versão antiga',
     nota: 'O link abre a primeira versão, feita para navegador, sem a campanha A Promessa. O vídeo mostra a atual.',
