@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jogos de Carlos Guilherme</title>
+<meta name="description" content="Catálogo dos jogos de Carlos Guilherme, com vídeo, explicação, link para jogar e status de cada um.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogos de Carlos Guilherme">
+<meta property="og:description" content="Catálogo dos jogos de Carlos Guilherme, com vídeo, explicação, link para jogar e status de cada um.">
+<meta property="og:url" content="https://calosguilherme.github.io/catalogo-game-dev/">
+<meta property="og:image" content="https://calosguilherme.github.io/catalogo-game-dev/midia/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://calosguilherme.github.io/catalogo-game-dev/">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --chao: #eef2e6;
+  --placa: #dde6cf;
+  --tinta: #17241b;
+  --fraca: #48584a;
+  --linha: #b9c7ab;
+  --mata: #1f4732;
+  --mata-tinta: #f0f4e6;
+  --mata-fraca: #c0d2bd;
+  --mata-linha: #47705a;
+  --sol: #f0b13c;
+  --sol-tinta: #2a1b02;
+  --elo: #1f4732;
+  --titulo: "Dela Gothic One", "Arial Black", sans-serif;
+  --texto: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --chao: #111a14; --placa: #1d2b21; --tinta: #e9efe0; --fraca: #aebcab; --linha: #3a4c3d;
+    --mata: #1c3f2d; --elo: #f0b13c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --chao: #111a14; --placa: #1d2b21; --tinta: #e9efe0; --fraca: #aebcab; --linha: #3a4c3d;
+  --mata: #1c3f2d; --elo: #f0b13c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--chao); color: var(--tinta); font: 400 17px/1.55 var(--texto); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+a { color: var(--elo); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+video { display: block; width: 100%; height: auto; background: #0c120e; }
+.largura { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* abertura */
+.capa.tela { border-radius: 0; }
+.capa video { height: clamp(210px, 46vh, 480px); object-fit: cover; object-position: 40% 100%; image-rendering: pixelated; }
+.abertura { background: var(--mata); color: var(--mata-tinta); padding: 34px 0 44px; }
+.abertura .largura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px 56px; align-items: start; }
+.abertura h1 { font-size: clamp(38px, 5.2vw, 52px); }
+.abertura p { margin-top: 14px; color: var(--mata-fraca); max-width: 38ch; }
+.abertura p b { color: var(--mata-tinta); font-weight: 700; }
+.indice { list-style: none; }
+.indice li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 11.5em) 7.5em; gap: 0 16px; align-items: center; border-bottom: 1px solid var(--mata-linha); }
+.indice a { color: var(--mata-tinta); min-height: 44px; display: flex; align-items: center; text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+.indice .nome { font-weight: 700; }
+.indice .estado { color: var(--mata-fraca); font-size: 15px; }
+.indice .ir { justify-content: flex-end; color: var(--sol); font-weight: 700; font-size: 16px; }
+
+/* jogos */
+.grupo { padding: 60px 0 8px; }
+.grupo > h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.grupo > h2 + p { margin-top: 8px; color: var(--fraca); max-width: 62ch; }
+.jogo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 44px; align-items: start; padding: 40px 0 48px; border-bottom: 1px solid var(--linha); scroll-margin-top: 8px; }
+.grupo .jogo:last-child { border-bottom: 0; }
+.tela { position: relative; border-radius: 6px; overflow: hidden; background: #0c120e; }
+.tela button { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border: 0; border-radius: 6px; background: rgb(12 18 14 / .82); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.tela button:hover { background: #0c120e; }
+.tela svg { width: 20px; height: 20px; fill: currentColor; }
+.tela .tocar, .tela.parado .pausar { display: none; }
+.tela.parado .tocar { display: block; }
+.jogo h3 { font-size: clamp(24px, 2.9vw, 32px); }
+.tipo { margin-top: 8px; color: var(--fraca); font-size: 16px; }
+.conta { margin-top: 14px; max-width: 60ch; }
+.ficha { margin-top: 18px; display: grid; grid-template-columns: 6.2em minmax(0, 1fr); font-size: 16px; }
+.ficha dt, .ficha dd { padding: 8px 0; border-top: 1px solid var(--linha); }
+.ficha dt { color: var(--fraca); }
+.ficha dd b { font-weight: 700; }
+.acoes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.botao { min-height: 46px; padding: 10px 18px; border-radius: 6px; border: 2px solid var(--linha); background: none; color: var(--tinta); font: 700 16px/1.3 var(--texto); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+.botao:hover { border-color: var(--tinta); }
+.botao.vai { background: var(--sol); border-color: var(--sol); color: var(--sol-tinta); }
+.botao.vai:hover { border-color: var(--tinta); }
+.nota { margin-top: 12px; font-size: 15px; color: var(--fraca); max-width: 56ch; }
+
+/* a mala é em pé */
+.jogo.em-pe .tela { width: min(260px, 78%); margin-inline: auto; }
+.em-pe .moldura { background: #8fd0f4; border-radius: 6px; padding: 28px 0; }
+
+/* arquivo */
+.arquivo { background: var(--mata); color: var(--mata-tinta); margin-top: 40px; padding-bottom: 40px;
+  --tinta: var(--mata-tinta); --fraca: var(--mata-fraca); --linha: var(--mata-linha); --elo: var(--sol); }
+.arquivo .grupo { padding-top: 52px; }
+.sem-video { border: 1px solid var(--mata-linha); border-radius: 6px; padding: 24px; color: var(--mata-fraca); }
+.velha { display: grid; grid-template-columns: repeat(3, 1fr); width: 168px; margin-bottom: 18px; }
+.velha i { aspect-ratio: 1; display: grid; place-items: center; border: 0 solid var(--mata-linha); font: 400 30px/1 var(--titulo); color: var(--sol); }
+.velha i:not(:nth-child(3n)) { border-right-width: 3px; }
+.velha i:nth-child(-n+6) { border-bottom-width: 3px; }
+
+.rodape { border-top: 1px solid var(--mata-linha); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
+.rodape a { display: inline-block; padding: 10px 0; margin-right: 18px; }
+.rodape p { align-self: center; }
+
+@media (max-width: 860px) {
+  .abertura .largura, .jogo { grid-template-columns: minmax(0, 1fr); }
+  .jogo { gap: 20px; padding: 30px 0 38px; }
+  .grupo { padding-top: 44px; }
+}
+@media (max-width: 560px) {
+  .largura { width: calc(100% - 32px); }
+  .indice li { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; }
+  .indice .nome { min-height: 40px; align-items: end; padding-bottom: 1px; }
+  .indice .estado { grid-column: 1; grid-row: 2; padding-bottom: 6px; }
+  .indice .ir { grid-column: 2; grid-row: 1 / 3; min-width: 60px; }
+  .ficha { grid-template-columns: 5.2em minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="capa tela">
+    <video src="midia/capa.mp4" poster="midia/capa.jpg" width="1040" height="520" muted loop playsinline preload="metadata" aria-label="Perrone, o cachorro branco, corre na beira do rio com um trem de carga passando na ponte"></video>
+  </div>
+  <div class="abertura">
+    <div class="largura">
+      <div>
+        <h1>Meus jogos</h1>
+        <p>Sou Carlos Guilherme e estes são os nove jogos que eu fiz. <b>Seis abrem no navegador agora.</b></p>
+        <p>Status de 30/12/2026. Os vídeos não têm som.</p>
+      </div>
+      <ul class="indice">
+        <li><a class="nome" href="#maracutaia">Maracutaia</a><span class="estado">No ar</span><a class="ir" href="https://maracutaia.onrender.com/" aria-label="Jogar Maracutaia">Jogar</a></li>
+        <li><a class="nome" href="#sheriff">Sheriff of Nottingham Online</a><span class="estado">No ar</span><a class="ir" href="https://sheriff-07hk.onrender.com/" aria-label="Jogar Sheriff of Nottingham Online">Jogar</a></li>
+        <li><a class="nome" href="#overcoded">Overcoded</a><span class="estado">No ar, falta a Carreira</span><a class="ir" href="https://overcoded.onrender.com/" aria-label="Jogar Overcoded">Jogar</a></li>
+        <li><a class="nome" href="#tatu">TatuDoJunto</a><span class="estado">Lançado</span><a class="ir" href="https://calosguilherme.itch.io/tatudojunto" aria-label="Jogar TatuDoJunto">Jogar</a></li>
+        <li><a class="nome" href="#mala">Mala de Última Hora</a><span class="estado">No ar</span><a class="ir" href="https://calosguilherme.github.io/mala-de-ultima-hora/" aria-label="Jogar Mala de Última Hora">Jogar</a></li>
+        <li><a class="nome" href="#batida">Batida Capixaba</a><span class="estado">Em fase de testes</span><a class="ir" href="https://batida-capixaba.onrender.com/" aria-label="Jogar a versão antiga de Batida Capixaba">Versão antiga</a></li>
+        <li><a class="nome" href="#perrone">Perrone: Virtue Runner</a><span class="estado">Em fase de testes</span><a class="ir" href="#perrone" aria-label="Ver o vídeo do Perrone">Ver vídeo</a></li>
+        <li><a class="nome" href="#runner">Infinite Runner 2D</a><span class="estado">Parado</span><a class="ir" href="#runner" aria-label="Ver o vídeo do Infinite Runner 2D">Ver vídeo</a></li>
+        <li><a class="nome" href="#velha">Jogo da velha Marvel</a><span class="estado">Parado</span><a class="ir" href="https://github.com/calosguilherme/jogo-da-velha" aria-label="Ver o código do Jogo da velha Marvel">Só o código</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="largura">
+
+<section class="grupo">
+  <h2>No ar</h2>
+  <p>É só abrir o link e jogar. Os três primeiros ficam em servidor gratuito, que dorme quando ninguém usa: a primeira abertura pode levar uns 20 segundos.</p>
+
+  <article class="jogo" id="maracutaia">
+    <div class="tela">
+      <video src="midia/maracutaia.mp4" poster="midia/maracutaia.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Maracutaia: um desafio do modo história"></video>
+    </div>
+    <div>
+      <h3>Maracutaia: A Mata Encantada</h3>
+      <p class="tipo">Cartas e blefe, de 1 a 10 jogadores</p>
+      <p class="conta">Você diz que tem um Mito do folclore brasileiro e usa o poder dele. Pode ser verdade ou mentira, e quem duvidar errado paga. Dá para jogar online com amigos e bots, em duelo contra os Sete Mentirosos ou no modo história, com 20 desafios.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Última mudança em 28/12/2026.</dd>
+        <dt>Falta</dt><dd>Revisão dos textos em inglês e espanhol.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://maracutaia.onrender.com/">Jogar Maracutaia</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="jogo" id="sheriff">
+    <div class="tela">
+      <video src="midia/sheriff.mp4" poster="midia/sheriff.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Sheriff: o xerife abre uma bolsa e descobre a mentira"></video>
+    </div>
+    <div>
+      <h3>Sheriff of Nottingham Online</h3>
+      <p class="tipo">Blefe e contrabando, de 3 a 6 jogadores</p>
+      <p class="conta">Cada mercador enche a bolsa, declara o que leva e torce para o xerife acreditar. O xerife pode abrir a bolsa, aceitar suborno ou deixar passar. É a minha adaptação para navegador do jogo de tabuleiro, feita para jogar com amigos à distância.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Última mudança em 30/12/2026.</dd>
+        <dt>Atenção</dt><dd>Só começa com três pessoas. Os bots apenas substituem quem sai.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://sheriff-07hk.onrender.com/">Jogar Sheriff</a>
+      </div>
+      <p class="nota">Projeto de fã, sem ligação com a editora do jogo de tabuleiro.</p>
+    </div>
+  </article>
+
+  <article class="jogo" id="overcoded">
+    <div class="tela">
+      <video src="midia/overcoded.mp4" poster="midia/overcoded.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Overcoded: uma entrega feita na fábrica de software"></video>
+    </div>
+    <div>
+      <h3>Overcoded</h3>
+      <p class="tipo">Correria em equipe, de 1 a 4 jogadores, local ou online</p>
+      <p class="conta">Uma cozinha maluca no estilo Overcooked, só que numa fábrica de software: pegue o requisito, programe, junte no container e mande para produção antes do prazo. Tem os modos Sprint, Plantão, Hora-Extra e Guerra de Startups.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>No ar</b>. Última mudança em 25/09/2026.</dd>
+        <dt>Falta</dt><dd>O modo Carreira, que aparece no menu como “em breve”.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://overcoded.onrender.com/">Jogar Overcoded</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="jogo" id="tatu">
+    <div class="tela">
+      <video src="midia/tatu.mp4" poster="midia/tatu.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de TatuDoJunto: Tuts e Tata chegam cada um ao seu túnel"></video>
+    </div>
+    <div>
+      <h3>TatuDoJunto</h3>
+      <p class="tipo">Quebra-cabeça para 1 ou 2 jogadores</p>
+      <p class="conta">Tuts e Tata são dois tatus cavando o mesmo subsolo, cada um no seu canto. O buraco que um abre ajuda ou atrapalha o outro, e os dois precisam chegar ao túnel. São dez fases e uma secreta. Fiz para a Piauindie Game Jam 2026.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>Lançado</b> no itch.io e enviado para a jam em 12/12/2026.</dd>
+        <dt>Onde</dt><dd>No navegador ou baixando para Windows. O modo online é só no Windows.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://calosguilherme.itch.io/tatudojunto">Jogar TatuDoJunto</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="jogo em-pe" id="mala">
+    <div class="moldura">
+      <div class="tela">
+        <video src="midia/mala.mp4" poster="midia/mala.jpg" width="480" height="1038" muted loop playsinline preload="none" aria-label="Vídeo de Mala de Última Hora: livros indo para as malas da mesma cor"></video>
+      </div>
+    </div>
+    <div>
+      <h3>Mala de Última Hora</h3>
+      <p class="tipo">Quebra-cabeça de celular, 1 jogador</p>
+      <p class="conta">A viagem é agora e os livros estão empilhados: toque na ordem certa para cada um cair na mala da sua cor antes de a prateleira encher. São 48 fases em seis capítulos, com novela entre elas, cruzadinhas, coleção e um modo sem fim. Nasceu como um presente.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Publicada em 27/12/2026.</dd>
+        <dt>Onde</dt><dd>Feito para o celular em pé. Também abre no computador.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://calosguilherme.github.io/mala-de-ultima-hora/">Jogar Mala de Última Hora</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="grupo">
+  <h2>Em fase de testes</h2>
+  <p>O conteúdo está pronto e a versão atual ainda não foi lançada.</p>
+
+  <article class="jogo" id="batida">
+    <div class="tela">
+      <video src="midia/batida.mp4" poster="midia/batida.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Batida Capixaba: a música Madalena tocada na rua em festa"></video>
+    </div>
+    <div>
+      <h3>Batida Capixaba: A Promessa</h3>
+      <p class="tipo">Jogo de ritmo em 3D, 1 jogador</p>
+      <p class="conta">O congo capixaba em cinco pistas: tambor, casaca, chocalho, canto e cuíca. A campanha tem sete atos e acompanha Kaê, Mada e o avô até a festa. Tem desafios fora da campanha e textos em nove idiomas.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>Completo, sem lançamento</b>. Última mudança em 27/12/2026.</dd>
+        <dt>Falta</dt><dd>Testes no celular e no Switch, e a publicação da versão nova.</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao vai" href="https://batida-capixaba.onrender.com/">Jogar a versão antiga</a>
+      </div>
+      <p class="nota">O link abre a primeira versão, feita para navegador, sem a campanha A Promessa. O vídeo mostra a atual.</p>
+    </div>
+  </article>
+
+  <article class="jogo" id="perrone">
+    <div class="tela">
+      <video src="midia/perrone.mp4" poster="midia/perrone.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Perrone: a fase 5, com o primeiro filhote resgatado"></video>
+    </div>
+    <div>
+      <h3>Perrone: Virtue Runner</h3>
+      <p class="tipo">Corrida em pixel art, 1 jogador</p>
+      <p class="conta">O Perrone corre do mar até a montanha de Fundão para resgatar 94 filhotes, usando as virtudes que aprende com os amigos. São 20 fases, cinco chefes, dois finais, canil, loja e o modo Infinito, em português, inglês e espanhol.</p>
+      <dl class="ficha">
+        <dt>Status</dt><dd><b>Completo, sem lançamento</b>. Versão 0.9.1, de 29/12/2026.</dd>
+        <dt>Falta</dt><dd>Testes do começo ao fim, testes no celular e a página na Steam.</dd>
+      </dl>
+      <p class="nota">Ainda não tem link para jogar. Quando sair, ele aparece aqui.</p>
+    </div>
+  </article>
+</section>
+
+</main>
+
+<div class="arquivo">
+  <section class="grupo largura">
+    <h2>Arquivo</h2>
+    <p>Projetos parados, guardados para lembrar de onde vieram os outros.</p>
+
+    <article class="jogo" id="runner">
+      <div class="tela">
+        <video src="midia/runner.mp4" poster="midia/runner.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Infinite Runner 2D: o protótipo com o cachorro branco e blocos coloridos"></video>
+      </div>
+      <div>
+        <h3>Infinite Runner 2D</h3>
+        <p class="tipo">Protótipo de corrida, abril de 2026</p>
+        <p class="conta">O cachorro branco pula blocos coloridos e pega moedas, com arte provisória. Foi daqui que nasceu o Perrone.</p>
+        <dl class="ficha">
+          <dt>Status</dt><dd><b>Parado</b>. Virou outro jogo.</dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao vai" href="#perrone">Ver o Perrone</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="jogo" id="velha">
+      <div class="sem-video">
+        <div class="velha" aria-hidden="true"><i>X</i><i></i><i>O</i><i></i><i>X</i><i></i><i>O</i><i></i><i>X</i></div>
+        <p>Sem vídeo: o jogo não tem página no ar e depende de um serviço da Marvel para carregar os heróis.</p>
+      </div>
+      <div>
+        <h3>Jogo da velha Marvel</h3>
+        <p class="tipo">Jogo da velha para 2 jogadores, janeiro de 2020</p>
+        <p class="conta">Duas pessoas no mesmo computador: cada uma digita o nome de um herói da Marvel, aparece a foto dele e o placar conta as vitórias. Fiz em Angular para um desafio de front-end.</p>
+        <dl class="ficha">
+          <dt>Status</dt><dd><b>Parado</b> desde 2020.</dd>
+          <dt>Onde</dt><dd>Só o código, aberto no GitHub.</dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao vai" href="https://github.com/calosguilherme/jogo-da-velha">Ver o código</a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <footer class="largura rodape">
+    <p>Feitos por Carlos Guilherme.</p>
+    <p><a href="https://calosguilherme.itch.io">itch.io</a> <a href="https://github.com/calosguilherme">GitHub</a></p>
+  </footer>
+</div>
+
+<script>
+{
+  const icones = '<svg class="pausar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><svg class="tocar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg>'
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const olho = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target
+    if (e.isIntersecting && !quieto && !v.dataset.pausado) v.play().catch(() => {})
+    else if (!e.isIntersecting) v.pause()
+  }), { threshold: .35 })
+  document.querySelectorAll('.tela').forEach(t => {
+    const v = t.querySelector('video'), b = document.createElement('button')
+    b.type = 'button'; b.innerHTML = icones; t.append(b)
+    const mostra = () => { t.classList.toggle('parado', v.paused); b.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo') }
+    b.onclick = () => { if (v.paused) { delete v.dataset.pausado; v.play().catch(() => {}) } else { v.dataset.pausado = 1; v.pause() } }
+    v.addEventListener('play', mostra); v.addEventListener('pause', mostra); mostra(); olho.observe(v)
+  })
+
+}
+</script>
+</body>
+</html>
