@@ -6,8 +6,7 @@ No ar em https://calosguilherme.github.io/catalogo-game-dev/
 
 ## Como atualizar
 
-- Textos, links e status ficam em `index.html`. O status aparece em dois lugares: na lista do topo e na ficha do jogo.
-- Os vídeos ficam em `midia/`, cada um com um `.mp4` sem som e um `.jpg` de capa com o mesmo nome.
-- Os ícones da lista ficam em `midia/icones/`, em PNG de 96 x 96, com o nome do jogo.
+- Textos, links, situação e data de cada jogo ficam em `jogos.js`. A lista se ordena sozinha pela data de atualização.
+- Cada jogo usa três arquivos com o mesmo nome do `id`: a capa `midia/capas/id.jpg` (600 x 800), o vídeo sem som `midia/id.mp4` e a imagem dele `midia/id.jpg`.
 - Para ver no computador, abra o `index.html` no navegador. Não precisa instalar nada.
 - O site sai da branch `main`: a cada push nela, o GitHub Pages atualiza sozinho.

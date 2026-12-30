@@ -2,349 +2,269 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Jogos de Carlos Guilherme</title>
-<meta name="description" content="Catálogo dos jogos de Carlos Guilherme, com vídeo, explicação, link para jogar e status de cada um.">
+<title>Catálogo de jogos de Carlos Guilherme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Os jogos de Carlos Guilherme, com vídeo, explicação, situação e link para jogar.">
+<meta name="theme-color" content="#1d1628">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jogos de Carlos Guilherme">
-<meta property="og:description" content="Catálogo dos jogos de Carlos Guilherme, com vídeo, explicação, link para jogar e status de cada um.">
+<meta property="og:title" content="Catálogo de jogos de Carlos Guilherme">
+<meta property="og:description" content="Os jogos de Carlos Guilherme, com vídeo, explicação, situação e link para jogar.">
 <meta property="og:url" content="https://calosguilherme.github.io/catalogo-game-dev/">
-<meta property="og:image" content="https://calosguilherme.github.io/catalogo-game-dev/midia/capa.jpg">
+<meta property="og:image" content="https://calosguilherme.github.io/catalogo-game-dev/midia/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://calosguilherme.github.io/catalogo-game-dev/">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root {
-  color-scheme: light;
-  --chao: #eef2e6;
-  --placa: #dde6cf;
-  --tinta: #17241b;
-  --fraca: #48584a;
-  --linha: #b9c7ab;
-  --mata: #1f4732;
-  --mata-tinta: #f0f4e6;
-  --mata-fraca: #c0d2bd;
-  --mata-linha: #47705a;
-  --sol: #f0b13c;
-  --sol-tinta: #2a1b02;
-  --elo: #1f4732;
-  --titulo: "Dela Gothic One", "Arial Black", sans-serif;
-  --texto: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --chao: #111a14; --placa: #1d2b21; --tinta: #e9efe0; --fraca: #aebcab; --linha: #3a4c3d;
-    --mata: #1c3f2d; --elo: #f0b13c;
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --chao: #111a14; --placa: #1d2b21; --tinta: #e9efe0; --fraca: #aebcab; --linha: #3a4c3d;
-  --mata: #1c3f2d; --elo: #f0b13c;
+  --noite: #1d1628; --placa: #2d2340; --borda: #4c3d66;
+  --creme: #fff3dc; --fraca: #c5b8d2;
+  --sol: #ffb655; --sol-luz: #ffd592; --tinta: #2b1408;
+  --coral: #e2574c; --ceu: #8fd0ec; --mato: #8ccb5e;
+  --pixel: "Jersey 15", "Trebuchet MS", sans-serif;
+  /* canto de pixel: o recorte em degrau das peças da página */
+  --d: 4px;
+  --canto: polygon(0 calc(2*var(--d)), var(--d) calc(2*var(--d)), var(--d) var(--d), calc(2*var(--d)) var(--d), calc(2*var(--d)) 0,
+    calc(100% - 2*var(--d)) 0, calc(100% - 2*var(--d)) var(--d), calc(100% - var(--d)) var(--d), calc(100% - var(--d)) calc(2*var(--d)), 100% calc(2*var(--d)),
+    100% calc(100% - 2*var(--d)), calc(100% - var(--d)) calc(100% - 2*var(--d)), calc(100% - var(--d)) calc(100% - var(--d)), calc(100% - 2*var(--d)) calc(100% - var(--d)), calc(100% - 2*var(--d)) 100%,
+    calc(2*var(--d)) 100%, calc(2*var(--d)) calc(100% - var(--d)), var(--d) calc(100% - var(--d)), var(--d) calc(100% - 2*var(--d)), 0 calc(100% - 2*var(--d)));
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--chao); color: var(--tinta); font: 400 17px/1.55 var(--texto); }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
-h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; text-wrap: balance; }
-a { color: var(--elo); text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
-video { display: block; width: 100%; height: auto; background: #0c120e; }
-.largura { width: min(1180px, 100% - 40px); margin-inline: auto; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { background: var(--noite); color: var(--creme); font: 400 16px/1.55 Rubik, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+body:has(dialog[open]) { overflow: hidden; }
+h1, h2, h3 { font-family: var(--pixel); font-weight: 400; line-height: .98; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ceu); outline-offset: 3px; }
+.largura { width: min(1240px, 100% - 48px); margin-inline: auto; }
 
-/* abertura */
-.capa.tela { border-radius: 0; }
-.capa video { height: clamp(210px, 46vh, 480px); object-fit: cover; object-position: 40% 100%; image-rendering: pixelated; }
-.abertura { background: var(--mata); color: var(--mata-tinta); padding: 34px 0 44px; }
-.abertura .largura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px 56px; align-items: start; }
-.abertura h1 { font-size: clamp(38px, 5.2vw, 52px); }
-.abertura p { margin-top: 14px; color: var(--mata-fraca); max-width: 38ch; }
-.abertura p b { color: var(--mata-tinta); font-weight: 700; }
-.indice { list-style: none; }
-.indice li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 10.5em) 7.5em; gap: 0 14px; padding: 5px 0; align-items: center; border-bottom: 1px solid var(--mata-linha); }
-.indice a { color: var(--mata-tinta); min-height: 44px; display: flex; align-items: center; text-decoration: none; }
-.indice a:hover { text-decoration: underline; }
-.indice img { width: 40px; height: 40px; border-radius: 8px; }
-.indice .nome { font-weight: 700; }
-.indice .estado { color: var(--mata-fraca); font-size: 15px; }
-.indice .ir { justify-content: flex-end; color: var(--sol); font-weight: 700; font-size: 16px; }
+/* banner */
+.banner { position: relative; height: clamp(300px, 43vw, 600px); overflow: hidden; background: #5c7cb4 url(midia/banner/cenario.png) 50% 100% / cover; }
+.banner h1 { position: absolute; inset: 7% 0 auto; text-align: center; font-size: 0; }
+.banner h1 img { width: min(86vw, 54vw + 90px, 800px); height: auto; }
+.corre { position: absolute; bottom: 1.5%; left: 0; animation: atravessa 15s linear infinite; }
+.corre i { position: absolute; bottom: 0; aspect-ratio: 148 / 104; background-size: 600% 100%; animation: pata .52s steps(6) infinite; }
+.corre .p { left: 0; width: clamp(104px, 14vw, 200px); background-image: url(midia/banner/perrone.png); }
+.corre .f1 { left: clamp(-190px, -13vw, -96px); width: clamp(92px, 12vw, 172px); background-image: url(midia/banner/filhote1.png); animation-duration: .4s; }
+.corre .f2 { left: clamp(-300px, -21vw, -156px); width: clamp(92px, 12vw, 172px); background-image: url(midia/banner/filhote2.png); animation-duration: .44s; }
+@keyframes pata { to { background-position-x: 120%; } }
+@keyframes atravessa { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 320px)); } }
 
-/* jogos */
-.grupo { padding: 60px 0 8px; }
-.grupo > h2 { font-size: clamp(26px, 3.4vw, 34px); }
-.grupo > h2 + p { margin-top: 8px; color: var(--fraca); max-width: 62ch; }
-.jogo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 44px; align-items: start; padding: 40px 0 48px; border-bottom: 1px solid var(--linha); scroll-margin-top: 8px; }
-.grupo .jogo:last-child { border-bottom: 0; }
-.tela { position: relative; border-radius: 6px; overflow: hidden; background: #0c120e; }
-.tela button { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border: 0; border-radius: 6px; background: rgb(12 18 14 / .82); color: #fff; display: grid; place-items: center; cursor: pointer; }
-.tela button:hover { background: #0c120e; }
-.tela svg { width: 20px; height: 20px; fill: currentColor; }
-.tela .tocar, .tela.parado .pausar { display: none; }
-.tela.parado .tocar { display: block; }
-.jogo h3 { font-size: clamp(24px, 2.9vw, 32px); }
-.tipo { margin-top: 8px; color: var(--fraca); font-size: 16px; }
-.conta { margin-top: 14px; max-width: 60ch; }
-.ficha { margin-top: 18px; display: grid; grid-template-columns: 6.2em minmax(0, 1fr); font-size: 16px; }
-.ficha dt, .ficha dd { padding: 8px 0; border-top: 1px solid var(--linha); }
-.ficha dt { color: var(--fraca); }
-.ficha dd b { font-weight: 700; }
-.acoes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-.botao { min-height: 46px; padding: 10px 18px; border-radius: 6px; border: 2px solid var(--linha); background: none; color: var(--tinta); font: 700 16px/1.3 var(--texto); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
-.botao:hover { border-color: var(--tinta); }
-.botao.vai { background: var(--sol); border-color: var(--sol); color: var(--sol-tinta); }
-.botao.vai:hover { border-color: var(--tinta); }
-.nota { margin-top: 12px; font-size: 15px; color: var(--fraca); max-width: 56ch; }
+/* filtros */
+.filtros { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 14px; padding-block: 30px 8px; }
+.filtros label { display: grid; gap: 6px; font-size: 14px; color: var(--fraca); }
+.filtros input, .filtros select { width: 100%; height: 50px; padding: 0 16px; border: 0; background: var(--placa); color: var(--creme); font-size: 16px; clip-path: var(--canto); outline-offset: -3px; appearance: none; }
+.filtros select { padding-right: 40px; cursor: pointer; background-image: conic-gradient(from -45deg at 50% 100%, var(--sol) 90deg, #0000 0); background-size: 14px 7px; background-repeat: no-repeat; background-position: right 16px center; }
+.filtros input::placeholder { color: var(--fraca); opacity: 1; }
+.filtros input:hover, .filtros select:hover { background-color: #392d50; }
+.conta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; color: var(--fraca); }
+.limpa { min-height: 44px; border: 0; background: none; color: var(--sol); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding: 0; }
 
-/* a mala é em pé */
-.jogo.em-pe .tela { width: min(260px, 78%); margin-inline: auto; }
-.em-pe .moldura { background: #8fd0f4; border-radius: 6px; padding: 28px 0; }
+/* capas */
+.lista { list-style: none; padding: 10px 0 72px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 24px; }
+.lista button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.lista .palco { display: block; perspective: 1100px; }
+.lista button:hover .caixa { transform: rotateY(32deg) translateY(-6px); }
 
-/* mod */
-.mod { background: var(--mata); color: var(--mata-tinta); margin-top: 40px; padding-bottom: 40px;
-  --tinta: var(--mata-tinta); --fraca: var(--mata-fraca); --linha: var(--mata-linha); --elo: var(--sol); }
-.mod .grupo { padding-top: 52px; }
+/* caixinha de CD: tampa com a capa, lombada e, por dentro, o disco */
+.caixa { position: relative; display: block; width: 100%; aspect-ratio: 100 / 125.4; transform-style: preserve-3d; transition: transform .28s cubic-bezier(.2, .7, .3, 1); --fundo: 30px; }
+.tampa, .bandeja { position: absolute; inset: 0; border-radius: 3px 5px 5px 3px; background: #0f0b16; }
+.tampa { transform-origin: 0 50%; transform-style: preserve-3d; }
+.frente, .verso { position: absolute; inset: 0; border-radius: inherit; background: #110d19; backface-visibility: hidden; overflow: hidden; box-shadow: inset 0 0 0 1px #ffffff26; }
+.frente img { position: absolute; left: 7%; top: 1.6%; width: 91%; height: 96.8%; object-fit: cover; }
+.frente::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, #3a3148, #15101f 30%, #2a2237 55%, #0d0914 90%); }
+.frente::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, #ffffff30 0 17%, #ffffff0d 17.4% 33%, #fff0 33.4%); }
+.lombada { position: absolute; left: 0; top: 0; bottom: 0; width: var(--fundo); transform-origin: 0 50%; transform: rotateY(-90deg) translateX(calc(-1 * var(--fundo))); background: #0f0b16; color: var(--creme); font: 400 19px/1 var(--pixel); display: grid; place-items: center; overflow: hidden; backface-visibility: hidden; box-shadow: inset 0 0 0 1px #ffffff2e; }
+.lombada i { writing-mode: vertical-rl; font-style: normal; white-space: nowrap; }
+.bandeja { background: #261d36; box-shadow: inset 0 0 0 1px #ffffff26, inset 0 0 0 7px #15101f; }
+.bandeja::before { content: ""; position: absolute; left: 7%; right: 5%; top: 50%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: #18111f; box-shadow: inset 0 3px 8px #0009; }
+.disco { position: absolute; left: 9%; width: 84%; top: 50%; aspect-ratio: 1; margin-top: -42%; border-radius: 50%; background: 50% 14% / cover; box-shadow: 0 0 0 2px #e9e3f1, 0 4px 14px #0008; }
+.disco::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #261d36 0 6.5%, #cfc6da 7% 9%, #efeaf5cc 9.4% 16%, #fff0 16.5%), conic-gradient(from 20deg, #fff0 0 8%, #ffffff66 13%, #fff0 18% 58%, #ffffff55 63%, #fff0 68%); }
+.verso { transform: rotateY(180deg); background: #1a1326; }
+.verso span { position: absolute; inset: 5% 6% 5% 9%; background: var(--creme); color: var(--tinta); display: flex; flex-direction: column; text-align: center; overflow: hidden; font: 400 clamp(24px, 4vh, 38px)/1 var(--pixel); }
 
-.rodape { border-top: 1px solid var(--mata-linha); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
-.rodape a { display: inline-block; padding: 10px 0; margin-right: 18px; }
-.rodape p { align-self: center; }
+.verso img { width: 100%; height: 50%; object-fit: cover; flex: none; }
+.verso b { margin: auto; padding: 8%; font-weight: 400; }
 
-@media (max-width: 860px) {
-  .abertura .largura, .jogo { grid-template-columns: minmax(0, 1fr); }
-  .jogo { gap: 20px; padding: 30px 0 38px; }
-  .grupo { padding-top: 44px; }
+.abertura { position: fixed; inset: 0; z-index: 5; perspective: 1500px; cursor: pointer; background: rgb(15 10 24 / .82); }
+.abertura .caixa { position: absolute; transition: none; }
+dialog[open] { animation: surge .3s cubic-bezier(.2, .8, .3, 1); }
+@keyframes surge { from { opacity: 0; transform: scale(.94); } }
+.lista b { display: block; margin-top: 14px; font: 400 34px/.95 var(--pixel); text-wrap: balance; }
+.lista button:hover b { color: var(--sol-luz); }
+.lista .linha { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; color: var(--fraca); font-size: 15px; }
+.sit { display: inline-flex; align-items: center; gap: 7px; color: var(--creme); }
+.sit::before { content: ""; width: 9px; height: 9px; background: var(--mato); }
+.sit.testes::before { background: var(--sol); }
+.sit.discord::before { background: var(--ceu); }
+.nada { padding: 34px 0 90px; font-size: 18px; color: var(--fraca); }
+
+/* janela do jogo */
+dialog { width: min(1080px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; background: var(--placa); color: var(--creme); overflow: auto; --d: 5px; clip-path: var(--canto); }
+dialog::backdrop { background: rgb(15 10 24 / .82); }
+.ficha { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+.tela { background: #120c1c; }
+.tela video { display: block; width: 100%; height: auto; }
+.tela.pe { background: #8fd3ff; display: grid; place-items: center; height: 100%; padding: 22px 0; }
+.tela.pe video { width: auto; height: min(560px, 68dvh); }
+.lado { padding: 32px 34px; }
+.cab h2 { font-size: 46px; padding-right: 50px; text-wrap: balance; }
+.linha { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; color: var(--fraca); }
+.texto { padding: 24px 30px 28px; }
+.ficha.pe .texto { padding: 18px 0 0; }
+dl { margin-top: 22px; }
+dl div { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 2px solid var(--borda); }
+dt { color: var(--fraca); }
+.vai { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 8px 26px 10px; background: var(--sol); color: var(--tinta); font: 400 29px/1 var(--pixel); text-decoration: none; clip-path: var(--canto); --d: 4px; outline-offset: -5px; }
+.vai:hover { background: var(--sol-luz); }
+.vai:focus-visible { outline-color: var(--tinta); }
+.nota { margin-top: 14px; font-size: 14px; color: var(--fraca); }
+.fecha { position: sticky; top: 14px; z-index: 1; float: right; margin: 14px 14px -58px 0; width: 44px; height: 44px; border: 0; background: var(--noite); clip-path: var(--canto); --d: 3px; display: grid; place-items: center; outline-offset: -4px; }
+.fecha:hover { background: var(--coral); }
+.fecha svg { width: 18px; height: 18px; fill: currentColor; }
+
+footer { background: #150f1e; }
+footer .largura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 22px; color: var(--fraca); }
+footer p { padding: 10px 0; }
+footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var(--sol); text-underline-offset: 4px; }
+
+@media (max-width: 1000px) {
+  .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filtros label:first-child { grid-column: 1 / -1; }
 }
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .ficha > div { display: contents; }
+  .cab { order: 1; padding: 22px 20px 0; }
+  .texto, .ficha.pe .texto { order: 2; padding: 14px 20px 0; }
+  .resto { order: 3; padding: 0 20px 24px; }
+  .cab h2 { font-size: 38px; padding-right: 0; }
+  .tela.pe video { height: 46dvh; }
+}
+@media (max-width: 620px) {
   .largura { width: calc(100% - 32px); }
-  .indice li { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 4px 0; }
-  .indice img { grid-row: 1 / 3; width: 44px; height: 44px; }
-  .indice .nome { min-height: 40px; align-items: end; padding-bottom: 1px; }
-  .indice .estado { grid-column: 2; grid-row: 2; padding-bottom: 6px; }
-  .indice .ir { grid-column: 3; grid-row: 1 / 3; min-width: 60px; }
-  .ficha { grid-template-columns: 5.2em minmax(0, 1fr); }
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 22px; }
+  .filtros label:last-child { grid-column: 1 / -1; }
+  .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .lista b { font-size: 28px; margin-top: 10px; }
+  .lista .linha { font-size: 14px; }
+  footer a { margin: 0 20px 0 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .corre { animation: none; left: 24%; } .corre i { animation: none; } .caixa { transition: none; } dialog[open] { animation: none; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="capa tela">
-    <video src="midia/capa.mp4" poster="midia/capa.jpg" width="1040" height="520" muted loop playsinline preload="metadata" aria-label="Perrone, o cachorro branco, corre na beira do rio com um trem de carga passando na ponte"></video>
-  </div>
-  <div class="abertura">
-    <div class="largura">
-      <div>
-        <h1>Meus jogos</h1>
-        <p>Sou Carlos Guilherme e estes são os sete jogos e o mod que eu fiz. <b>Seis abrem no navegador agora.</b></p>
-        <p>Status de 30/12/2026. Os vídeos não têm som.</p>
-      </div>
-      <ul class="indice">
-        <li><img src="midia/icones/maracutaia.png" width="40" height="40" alt=""><a class="nome" href="#maracutaia">Maracutaia</a><span class="estado">No ar</span><a class="ir" href="https://maracutaia.onrender.com/" aria-label="Jogar Maracutaia">Jogar</a></li>
-        <li><img src="midia/icones/sheriff.png" width="40" height="40" alt=""><a class="nome" href="#sheriff">Sheriff of Nottingham Online</a><span class="estado">No ar</span><a class="ir" href="https://sheriff-07hk.onrender.com/" aria-label="Jogar Sheriff of Nottingham Online">Jogar</a></li>
-        <li><img src="midia/icones/overcoded.png" width="40" height="40" alt=""><a class="nome" href="#overcoded">Overcoded</a><span class="estado">No ar, falta a Carreira</span><a class="ir" href="https://overcoded.onrender.com/" aria-label="Jogar Overcoded">Jogar</a></li>
-        <li><img src="midia/icones/tatu.png" width="40" height="40" alt=""><a class="nome" href="#tatu">TatuDoJunto</a><span class="estado">Lançado</span><a class="ir" href="https://calosguilherme.itch.io/tatudojunto" aria-label="Jogar TatuDoJunto">Jogar</a></li>
-        <li><img src="midia/icones/mala.png" width="40" height="40" alt=""><a class="nome" href="#mala">Mala de Última Hora</a><span class="estado">No ar</span><a class="ir" href="https://calosguilherme.github.io/mala-de-ultima-hora/" aria-label="Jogar Mala de Última Hora">Jogar</a></li>
-        <li><img src="midia/icones/batida.png" width="40" height="40" alt=""><a class="nome" href="#batida">Batida Capixaba</a><span class="estado">Em fase de testes</span><a class="ir" href="https://batida-capixaba.onrender.com/" aria-label="Jogar a versão antiga de Batida Capixaba">Versão antiga</a></li>
-        <li><img src="midia/icones/perrone.png" width="40" height="40" alt=""><a class="nome" href="#perrone">Perrone: Virtue Runner</a><span class="estado">Em fase de testes</span><a class="ir" href="#perrone" aria-label="Ver o vídeo do Perrone">Ver vídeo</a></li>
-        <li><img src="midia/icones/animehero.png" width="40" height="40" alt=""><a class="nome" href="#animehero">Anime Hero Collection</a><span class="estado">Mod, versão 1.8</span><a class="ir" href="https://discord.gg/rkUXChxPr" aria-label="Entrar no Discord do Anime Hero Collection">Discord</a></li>
-      </ul>
-    </div>
-  </div>
+<header class="banner">
+  <h1><img src="midia/banner/letreiro.png" width="1437" height="609" alt="Catálogo de jogos"></h1>
+  <div class="corre" aria-hidden="true"><i class="f2"></i><i class="f1"></i><i class="p"></i></div>
 </header>
 
 <main class="largura">
-
-<section class="grupo">
-  <h2>No ar</h2>
-  <p>É só abrir o link e jogar. Os três primeiros ficam em servidor gratuito, que dorme quando ninguém usa: a primeira abertura pode levar uns 20 segundos.</p>
-
-  <article class="jogo" id="maracutaia">
-    <div class="tela">
-      <video src="midia/maracutaia.mp4" poster="midia/maracutaia.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Maracutaia: um desafio do modo história"></video>
-    </div>
-    <div>
-      <h3>Maracutaia: A Mata Encantada</h3>
-      <p class="tipo">Cartas e blefe, de 1 a 10 jogadores</p>
-      <p class="conta">Você diz que tem um Mito do folclore brasileiro e usa o poder dele. Pode ser verdade ou mentira, e quem duvidar errado paga. Dá para jogar online com amigos e bots, em duelo contra os Sete Mentirosos ou no modo história, com 20 desafios.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Última mudança em 28/12/2026.</dd>
-        <dt>Falta</dt><dd>Revisão dos textos em inglês e espanhol.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://maracutaia.onrender.com/">Jogar Maracutaia</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="jogo" id="sheriff">
-    <div class="tela">
-      <video src="midia/sheriff.mp4" poster="midia/sheriff.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Sheriff: o xerife abre uma bolsa e descobre a mentira"></video>
-    </div>
-    <div>
-      <h3>Sheriff of Nottingham Online</h3>
-      <p class="tipo">Blefe e contrabando, de 3 a 6 jogadores</p>
-      <p class="conta">Cada mercador enche a bolsa, declara o que leva e torce para o xerife acreditar. O xerife pode abrir a bolsa, aceitar suborno ou deixar passar. É a minha adaptação para navegador do jogo de tabuleiro, feita para jogar com amigos à distância.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Última mudança em 30/12/2026.</dd>
-        <dt>Atenção</dt><dd>Só começa com três pessoas. Os bots apenas substituem quem sai.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://sheriff-07hk.onrender.com/">Jogar Sheriff</a>
-      </div>
-      <p class="nota">Projeto de fã, sem ligação com a editora do jogo de tabuleiro.</p>
-    </div>
-  </article>
-
-  <article class="jogo" id="overcoded">
-    <div class="tela">
-      <video src="midia/overcoded.mp4" poster="midia/overcoded.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Overcoded: uma entrega feita na fábrica de software"></video>
-    </div>
-    <div>
-      <h3>Overcoded</h3>
-      <p class="tipo">Correria em equipe, de 1 a 4 jogadores, local ou online</p>
-      <p class="conta">Uma cozinha maluca no estilo Overcooked, só que numa fábrica de software: pegue o requisito, programe, junte no container e mande para produção antes do prazo. Tem os modos Sprint, Plantão, Hora-Extra e Guerra de Startups.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>No ar</b>. Última mudança em 25/09/2026.</dd>
-        <dt>Falta</dt><dd>O modo Carreira, que aparece no menu como “em breve”.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://overcoded.onrender.com/">Jogar Overcoded</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="jogo" id="tatu">
-    <div class="tela">
-      <video src="midia/tatu.mp4" poster="midia/tatu.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de TatuDoJunto: Tuts e Tata chegam cada um ao seu túnel"></video>
-    </div>
-    <div>
-      <h3>TatuDoJunto</h3>
-      <p class="tipo">Quebra-cabeça para 1 ou 2 jogadores</p>
-      <p class="conta">Tuts e Tata são dois tatus cavando o mesmo subsolo, cada um no seu canto. O buraco que um abre ajuda ou atrapalha o outro, e os dois precisam chegar ao túnel. São dez fases e uma secreta. Fiz para a Piauindie Game Jam 2026.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>Lançado</b> no itch.io e enviado para a jam em 12/12/2026.</dd>
-        <dt>Onde</dt><dd>No navegador ou baixando para Windows. O modo online é só no Windows.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://calosguilherme.itch.io/tatudojunto">Jogar TatuDoJunto</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="jogo em-pe" id="mala">
-    <div class="moldura">
-      <div class="tela">
-        <video src="midia/mala.mp4" poster="midia/mala.jpg" width="480" height="1038" muted loop playsinline preload="none" aria-label="Vídeo de Mala de Última Hora: livros indo para as malas da mesma cor"></video>
-      </div>
-    </div>
-    <div>
-      <h3>Mala de Última Hora</h3>
-      <p class="tipo">Quebra-cabeça de celular, 1 jogador</p>
-      <p class="conta">A viagem é agora e os livros estão empilhados: toque na ordem certa para cada um cair na mala da sua cor antes de a prateleira encher. São 48 fases em seis capítulos, com novela entre elas, cruzadinhas, coleção e um modo sem fim. Nasceu como um presente.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>No ar</b>, com a versão mais nova. Publicada em 27/12/2026.</dd>
-        <dt>Onde</dt><dd>Feito para o celular em pé. Também abre no computador.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://calosguilherme.github.io/mala-de-ultima-hora/">Jogar Mala de Última Hora</a>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section class="grupo">
-  <h2>Em fase de testes</h2>
-  <p>O conteúdo está pronto e a versão atual ainda não foi lançada.</p>
-
-  <article class="jogo" id="batida">
-    <div class="tela">
-      <video src="midia/batida.mp4" poster="midia/batida.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Batida Capixaba: a música Madalena tocada na rua em festa"></video>
-    </div>
-    <div>
-      <h3>Batida Capixaba: A Promessa</h3>
-      <p class="tipo">Jogo de ritmo em 3D, 1 jogador</p>
-      <p class="conta">O congo capixaba em cinco pistas: tambor, casaca, chocalho, canto e cuíca. A campanha tem sete atos e acompanha Kaê, Mada e o avô até a festa. Tem desafios fora da campanha e textos em nove idiomas.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>Completo, sem lançamento</b>. Última mudança em 27/12/2026.</dd>
-        <dt>Falta</dt><dd>Testes no celular e no Switch, e a publicação da versão nova.</dd>
-      </dl>
-      <div class="acoes">
-        <a class="botao vai" href="https://batida-capixaba.onrender.com/">Jogar a versão antiga</a>
-      </div>
-      <p class="nota">O link abre a primeira versão, feita para navegador, sem a campanha A Promessa. O vídeo mostra a atual.</p>
-    </div>
-  </article>
-
-  <article class="jogo" id="perrone">
-    <div class="tela">
-      <video src="midia/perrone.mp4" poster="midia/perrone.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Perrone: a fase 5, com o primeiro filhote resgatado"></video>
-    </div>
-    <div>
-      <h3>Perrone: Virtue Runner</h3>
-      <p class="tipo">Corrida em pixel art, 1 jogador</p>
-      <p class="conta">O Perrone corre do mar até a montanha de Fundão para resgatar 94 filhotes, usando as virtudes que aprende com os amigos. São 20 fases, cinco chefes, dois finais, canil, loja e o modo Infinito, em português, inglês e espanhol.</p>
-      <dl class="ficha">
-        <dt>Status</dt><dd><b>Completo, sem lançamento</b>. Versão 0.9.1, de 29/12/2026.</dd>
-        <dt>Falta</dt><dd>Testes do começo ao fim, testes no celular e a página na Steam.</dd>
-      </dl>
-      <p class="nota">Ainda não tem link para jogar. Quando sair, ele aparece aqui.</p>
-    </div>
-  </article>
-</section>
-
+  <form class="filtros" id="filtros" role="search">
+    <label>Nome <input type="search" id="nome" placeholder="Buscar um jogo" autocomplete="off"></label>
+    <label>Gênero <select id="genero"><option value="">Todos</option></select></label>
+    <label>Disponibilidade <select id="situacao"><option value="">Todas</option><option>No ar</option><option>Em testes</option><option>No Discord</option></select></label>
+    <label>Atualização <select id="quando"><option value="">Qualquer data</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label>
+  </form>
+  <div class="conta"><p id="conta" role="status"></p><button class="limpa" id="limpa" type="button" hidden>Limpar filtros</button></div>
+  <ul class="lista" id="lista"></ul>
+  <p class="nada" id="nada" hidden>Nenhum jogo combina com esses filtros.</p>
+  <noscript><p class="nada">Para ver os jogos, ative o JavaScript ou visite <a href="https://calosguilherme.itch.io">calosguilherme.itch.io</a>.</p></noscript>
 </main>
 
-<div class="mod">
-  <section class="grupo largura">
-    <h2>Mod</h2>
-    <p>Feito em cima do jogo de outra pessoa, por gosto.</p>
+<footer><div class="largura">
+  <p>Feito por Carlos Guilherme</p>
+  <p><a href="https://calosguilherme.itch.io">itch.io</a><a href="https://github.com/calosguilherme">GitHub</a></p>
+</div></footer>
 
-    <article class="jogo" id="animehero">
-      <div class="tela">
-        <video src="midia/animehero.mp4" poster="midia/animehero.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Anime Hero Collection: Velonica, de Bleach, com o Star Power preto e cinza"></video>
-      </div>
-      <div>
-        <h3>Anime Hero Collection</h3>
-        <p class="tipo">Mod de Guitar Hero III para PC, 1 ou 2 jogadores</p>
-        <p class="conta">Os Anime Hero do PS2 reunidos no PC, em HD. Tem a carreira do Anime Hero 5, 69 músicas bônus e as músicas dos quatro primeiros para baixar. Os músicos e a plateia vestem roupas de anime, a letra aparece na tela em 113 músicas e tudo está em português.</p>
-        <dl class="ficha">
-          <dt>Status</dt><dd><b>Versão 1.8</b>, de 30/12/2026. Guias, novidades e suporte ficam no Discord.</dd>
-          <dt>Falta</dt><dd>Testar o online com duas pessoas em casas diferentes.</dd>
-        </dl>
-        <div class="acoes">
-          <a class="botao vai" href="https://discord.gg/rkUXChxPr">Entrar no Discord</a>
-        </div>
-        <p class="nota">Mods originais de PS2 por Marinner, versão de PC por mim. Projeto de fã, sem ligação com as donas do Guitar Hero.</p>
-      </div>
-    </article>
-  </section>
-  <footer class="largura rodape">
-    <p>Feitos por Carlos Guilherme.</p>
-    <p><a href="https://calosguilherme.itch.io">itch.io</a> <a href="https://github.com/calosguilherme">GitHub</a></p>
-  </footer>
-</div>
+<dialog id="janela" aria-labelledby="titulo"></dialog>
 
+<script src="jogos.js"></script>
 <script>
 {
-  const icones = '<svg class="pausar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><svg class="tocar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg>'
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const olho = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target
-    if (e.isIntersecting && !quieto && !v.dataset.pausado) v.play().catch(() => {})
-    else if (!e.isIntersecting) v.pause()
-  }), { threshold: .35 })
-  document.querySelectorAll('.tela').forEach(t => {
-    const v = t.querySelector('video'), b = document.createElement('button')
-    b.type = 'button'; b.innerHTML = icones; t.append(b)
-    const mostra = () => { t.classList.toggle('parado', v.paused); b.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo') }
-    b.onclick = () => { if (v.paused) { delete v.dataset.pausado; v.play().catch(() => {}) } else { v.dataset.pausado = 1; v.pause() } }
-    v.addEventListener('play', mostra); v.addEventListener('pause', mostra); mostra(); olho.observe(v)
-  })
+  const $ = id => document.getElementById(id)
+  const lista = [...JOGOS].sort((a, b) => b.atualizado.localeCompare(a.atualizado))
+  const dia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d) }
+  const liso = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const sit = j => `<span class="sit ${{ 'Em testes': 'testes', 'No Discord': 'discord' }[j.situacao] ?? ''}">${j.situacao}</span>`
 
+  // capas e filtros
+  $('genero').insertAdjacentHTML('beforeend', [...new Set(JOGOS.map(j => j.genero))].sort((a, b) => a.localeCompare(b, 'pt')).map(g => `<option>${g}</option>`).join(''))
+  $('lista').innerHTML = lista.map(j => `<li data-id="${j.id}"><button type="button" aria-haspopup="dialog"><span class="palco"><span class="caixa"><span class="tampa"><span class="frente"><img src="midia/capas/${j.id}.jpg" width="600" height="800" alt=""></span></span><span class="lombada" aria-hidden="true"><i>${j.nome}</i></span></span></span><b>${j.nome}</b><span class="linha"><span>${j.genero}</span>${sit(j)}</span></button></li>`).join('')
+  const filtra = () => {
+    const n = liso($('nome').value.trim()), g = $('genero').value, s = $('situacao').value, q = +$('quando').value
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0)
+    let v = 0
+    for (const li of $('lista').children) {
+      const j = lista.find(j => j.id === li.dataset.id)
+      li.hidden = !(liso(j.completo ?? j.nome).includes(n) && (!g || j.genero === g) && (!s || j.situacao === s) && (!q || (hoje - dia(j.atualizado)) / 864e5 <= q))
+      if (!li.hidden) v++
+    }
+    const filtrado = !!(n || g || s || q)
+    $('conta').textContent = filtrado ? `${v} de ${lista.length} jogos` : `${lista.length} jogos, do mais recente ao mais antigo`
+    $('limpa').hidden = !filtrado; $('nada').hidden = v > 0; $('lista').hidden = !v
+  }
+  $('filtros').addEventListener('input', filtra)
+  $('filtros').addEventListener('submit', e => e.preventDefault())
+  $('limpa').onclick = () => { $('filtros').reset(); filtra(); $('nome').focus() }
+  filtra()
+
+  // janela do jogo: o endereço guarda qual está aberto, então dá para mandar o link de um jogo
+  const janela = $('janela')
+  const mostra = () => {
+    const j = lista.find(j => '#' + j.id === location.hash)
+    if (!j) { if (janela.open) janela.close(); return }
+    if (janela.open && janela.dataset.id === j.id) return
+    janela.dataset.id = j.id
+    const linhas = [['Jogadores', j.jogadores], ['Status', j.status], ['Atenção', j.atencao], ['Onde', j.onde], ['O que falta', j.falta], ['Atualizado', dia(j.atualizado).toLocaleDateString('pt-BR')]].filter(l => l[1])
+    const texto = `<p class="texto">${j.texto}</p>`
+    const mexe = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    janela.innerHTML = `<button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z"/></svg></button>
+      <div class="ficha${j.emPe ? ' pe' : ''}"><div><div class="tela${j.emPe ? ' pe' : ''}"><video src="midia/${j.id}.mp4" poster="midia/${j.id}.jpg" width="${j.emPe ? 480 : 960}" height="${j.emPe ? 1038 : 540}" ${mexe ? 'autoplay' : ''} muted loop playsinline controls aria-label="Vídeo de ${j.nome}, sem som"></video></div>${j.emPe ? '' : texto}</div>
+      <div class="lado"><div class="cab"><h2 id="titulo">${j.completo ?? j.nome}</h2><p class="linha"><span>${j.genero}</span>${sit(j)}</p></div>${j.emPe ? texto : ''}
+      <div class="resto"><dl>${linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+      ${j.link ? `<a class="vai" href="${j.link}" target="_blank" rel="noopener">${j.botao}</a>` : ''}${j.nota ? `<p class="nota">${j.nota}</p>` : ''}</div></div></div>`
+    janela.querySelector('.fecha').onclick = () => janela.close()
+    if (!janela.open) janela.showModal()
+    janela.scrollTop = 0
+  }
+  // a caixinha vai até o meio, a tampa abre, o disco gira e a janela aparece; clicar de novo pula
+  const abre = async li => {
+    const j = lista.find(j => j.id === li.dataset.id), caixa = li.querySelector('.caixa')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.hash = j.id; return }
+    const capa = `midia/capas/${j.id}.jpg`, de = li.querySelector('.palco').getBoundingClientRect()
+    const alto = Math.min(innerHeight * .66, 560, (innerWidth - 40) / 2 * 1.254 * (innerWidth < 620 ? 1.5 : 1)), largo = alto / 1.254
+    const cena = document.createElement('div'); cena.className = 'abertura'; cena.setAttribute('aria-hidden', 'true')
+    cena.innerHTML = `<div class="caixa" style="width:${largo}px;left:${(innerWidth - largo) / 2}px;top:${(innerHeight - alto) / 2}px"><div class="bandeja"><div class="disco" style="background-image:url(${capa})"></div></div><div class="tampa"><div class="verso"><span><img src="midia/${j.id}.jpg" alt=""><b>${j.nome}</b></span></div><div class="frente"><img src="${capa}" alt=""></div></div></div>`
+    document.body.append(cena); caixa.style.visibility = 'hidden'
+    const c = cena.firstChild, k = de.width / largo, x = de.left + de.width / 2 - innerWidth / 2, y = de.top + de.height / 2 - innerHeight / 2
+    const suave = 'cubic-bezier(.3, .1, .2, 1)', lado = Math.min(largo / 2, (innerWidth - largo) / 2 - 12)
+    const anda = [
+      cena.animate({ backgroundColor: ['rgb(15 10 24 / 0)', 'rgb(15 10 24 / .82)'] }, { duration: 350, fill: 'both' }),
+      c.animate([{ transform: `translate(${x}px, ${y}px) scale(${k})` }, { transform: 'translate(0, 0) scale(1) rotateY(10deg)', offset: .4 }, { transform: `translate(${lado}px, 0) scale(1) rotateY(0)`, offset: .85 }, { transform: `translate(${lado}px, 0) scale(1.04)` }], { duration: 1150, easing: suave, fill: 'both' }),
+      cena.querySelector('.tampa').animate({ transform: ['rotateY(0)', 'rotateY(-172deg)'] }, { duration: 620, delay: 380, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' }),
+      cena.querySelector('.disco').animate({ transform: ['rotate(-260deg)', 'rotate(0)'] }, { duration: 900, delay: 380, easing: 'cubic-bezier(.2, .6, .3, 1)', fill: 'both' }),
+    ]
+    cena.onclick = () => anda.forEach(a => a.finish())
+    await anda[1].finished
+    location.hash = j.id; mostra(); caixa.style.visibility = ''
+    cena.animate({ opacity: [1, 0] }, { duration: 220, fill: 'both' }).finished.then(() => cena.remove())
+  }
+  $('lista').onclick = e => { const li = e.target.closest('li'); if (li && !document.querySelector('.abertura')) abre(li) }
+  janela.onclick = e => { if (e.target === janela) janela.close() }
+  janela.onclose = () => {
+    const id = location.hash.slice(1); janela.innerHTML = ''
+    if (id) history.replaceState(null, '', location.pathname + location.search)
+    document.querySelector(`[data-id="${id}"] button`)?.focus({ preventScroll: true })
+  }
+  addEventListener('hashchange', mostra); mostra()
 }
 </script>
 </body>
