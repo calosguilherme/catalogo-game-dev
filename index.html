@@ -65,9 +65,10 @@ video { display: block; width: 100%; height: auto; background: #0c120e; }
 .abertura p { margin-top: 14px; color: var(--mata-fraca); max-width: 38ch; }
 .abertura p b { color: var(--mata-tinta); font-weight: 700; }
 .indice { list-style: none; }
-.indice li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 11.5em) 7.5em; gap: 0 16px; align-items: center; border-bottom: 1px solid var(--mata-linha); }
+.indice li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 10.5em) 7.5em; gap: 0 14px; padding: 5px 0; align-items: center; border-bottom: 1px solid var(--mata-linha); }
 .indice a { color: var(--mata-tinta); min-height: 44px; display: flex; align-items: center; text-decoration: none; }
 .indice a:hover { text-decoration: underline; }
+.indice img { width: 40px; height: 40px; border-radius: 8px; }
 .indice .nome { font-weight: 700; }
 .indice .estado { color: var(--mata-fraca); font-size: 15px; }
 .indice .ir { justify-content: flex-end; color: var(--sol); font-weight: 700; font-size: 16px; }
@@ -102,15 +103,10 @@ video { display: block; width: 100%; height: auto; background: #0c120e; }
 .jogo.em-pe .tela { width: min(260px, 78%); margin-inline: auto; }
 .em-pe .moldura { background: #8fd0f4; border-radius: 6px; padding: 28px 0; }
 
-/* arquivo */
-.arquivo { background: var(--mata); color: var(--mata-tinta); margin-top: 40px; padding-bottom: 40px;
+/* mod */
+.mod { background: var(--mata); color: var(--mata-tinta); margin-top: 40px; padding-bottom: 40px;
   --tinta: var(--mata-tinta); --fraca: var(--mata-fraca); --linha: var(--mata-linha); --elo: var(--sol); }
-.arquivo .grupo { padding-top: 52px; }
-.sem-video { border: 1px solid var(--mata-linha); border-radius: 6px; padding: 24px; color: var(--mata-fraca); }
-.velha { display: grid; grid-template-columns: repeat(3, 1fr); width: 168px; margin-bottom: 18px; }
-.velha i { aspect-ratio: 1; display: grid; place-items: center; border: 0 solid var(--mata-linha); font: 400 30px/1 var(--titulo); color: var(--sol); }
-.velha i:not(:nth-child(3n)) { border-right-width: 3px; }
-.velha i:nth-child(-n+6) { border-bottom-width: 3px; }
+.mod .grupo { padding-top: 52px; }
 
 .rodape { border-top: 1px solid var(--mata-linha); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
 .rodape a { display: inline-block; padding: 10px 0; margin-right: 18px; }
@@ -123,10 +119,11 @@ video { display: block; width: 100%; height: auto; background: #0c120e; }
 }
 @media (max-width: 560px) {
   .largura { width: calc(100% - 32px); }
-  .indice li { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; }
+  .indice li { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 4px 0; }
+  .indice img { grid-row: 1 / 3; width: 44px; height: 44px; }
   .indice .nome { min-height: 40px; align-items: end; padding-bottom: 1px; }
-  .indice .estado { grid-column: 1; grid-row: 2; padding-bottom: 6px; }
-  .indice .ir { grid-column: 2; grid-row: 1 / 3; min-width: 60px; }
+  .indice .estado { grid-column: 2; grid-row: 2; padding-bottom: 6px; }
+  .indice .ir { grid-column: 3; grid-row: 1 / 3; min-width: 60px; }
   .ficha { grid-template-columns: 5.2em minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -142,19 +139,18 @@ video { display: block; width: 100%; height: auto; background: #0c120e; }
     <div class="largura">
       <div>
         <h1>Meus jogos</h1>
-        <p>Sou Carlos Guilherme e estes são os nove jogos que eu fiz. <b>Seis abrem no navegador agora.</b></p>
+        <p>Sou Carlos Guilherme e estes são os sete jogos e o mod que eu fiz. <b>Seis abrem no navegador agora.</b></p>
         <p>Status de 30/12/2026. Os vídeos não têm som.</p>
       </div>
       <ul class="indice">
-        <li><a class="nome" href="#maracutaia">Maracutaia</a><span class="estado">No ar</span><a class="ir" href="https://maracutaia.onrender.com/" aria-label="Jogar Maracutaia">Jogar</a></li>
-        <li><a class="nome" href="#sheriff">Sheriff of Nottingham Online</a><span class="estado">No ar</span><a class="ir" href="https://sheriff-07hk.onrender.com/" aria-label="Jogar Sheriff of Nottingham Online">Jogar</a></li>
-        <li><a class="nome" href="#overcoded">Overcoded</a><span class="estado">No ar, falta a Carreira</span><a class="ir" href="https://overcoded.onrender.com/" aria-label="Jogar Overcoded">Jogar</a></li>
-        <li><a class="nome" href="#tatu">TatuDoJunto</a><span class="estado">Lançado</span><a class="ir" href="https://calosguilherme.itch.io/tatudojunto" aria-label="Jogar TatuDoJunto">Jogar</a></li>
-        <li><a class="nome" href="#mala">Mala de Última Hora</a><span class="estado">No ar</span><a class="ir" href="https://calosguilherme.github.io/mala-de-ultima-hora/" aria-label="Jogar Mala de Última Hora">Jogar</a></li>
-        <li><a class="nome" href="#batida">Batida Capixaba</a><span class="estado">Em fase de testes</span><a class="ir" href="https://batida-capixaba.onrender.com/" aria-label="Jogar a versão antiga de Batida Capixaba">Versão antiga</a></li>
-        <li><a class="nome" href="#perrone">Perrone: Virtue Runner</a><span class="estado">Em fase de testes</span><a class="ir" href="#perrone" aria-label="Ver o vídeo do Perrone">Ver vídeo</a></li>
-        <li><a class="nome" href="#runner">Infinite Runner 2D</a><span class="estado">Parado</span><a class="ir" href="#runner" aria-label="Ver o vídeo do Infinite Runner 2D">Ver vídeo</a></li>
-        <li><a class="nome" href="#velha">Jogo da velha Marvel</a><span class="estado">Parado</span><a class="ir" href="https://github.com/calosguilherme/jogo-da-velha" aria-label="Ver o código do Jogo da velha Marvel">Só o código</a></li>
+        <li><img src="midia/icones/maracutaia.png" width="40" height="40" alt=""><a class="nome" href="#maracutaia">Maracutaia</a><span class="estado">No ar</span><a class="ir" href="https://maracutaia.onrender.com/" aria-label="Jogar Maracutaia">Jogar</a></li>
+        <li><img src="midia/icones/sheriff.png" width="40" height="40" alt=""><a class="nome" href="#sheriff">Sheriff of Nottingham Online</a><span class="estado">No ar</span><a class="ir" href="https://sheriff-07hk.onrender.com/" aria-label="Jogar Sheriff of Nottingham Online">Jogar</a></li>
+        <li><img src="midia/icones/overcoded.png" width="40" height="40" alt=""><a class="nome" href="#overcoded">Overcoded</a><span class="estado">No ar, falta a Carreira</span><a class="ir" href="https://overcoded.onrender.com/" aria-label="Jogar Overcoded">Jogar</a></li>
+        <li><img src="midia/icones/tatu.png" width="40" height="40" alt=""><a class="nome" href="#tatu">TatuDoJunto</a><span class="estado">Lançado</span><a class="ir" href="https://calosguilherme.itch.io/tatudojunto" aria-label="Jogar TatuDoJunto">Jogar</a></li>
+        <li><img src="midia/icones/mala.png" width="40" height="40" alt=""><a class="nome" href="#mala">Mala de Última Hora</a><span class="estado">No ar</span><a class="ir" href="https://calosguilherme.github.io/mala-de-ultima-hora/" aria-label="Jogar Mala de Última Hora">Jogar</a></li>
+        <li><img src="midia/icones/batida.png" width="40" height="40" alt=""><a class="nome" href="#batida">Batida Capixaba</a><span class="estado">Em fase de testes</span><a class="ir" href="https://batida-capixaba.onrender.com/" aria-label="Jogar a versão antiga de Batida Capixaba">Versão antiga</a></li>
+        <li><img src="midia/icones/perrone.png" width="40" height="40" alt=""><a class="nome" href="#perrone">Perrone: Virtue Runner</a><span class="estado">Em fase de testes</span><a class="ir" href="#perrone" aria-label="Ver o vídeo do Perrone">Ver vídeo</a></li>
+        <li><img src="midia/icones/animehero.png" width="40" height="40" alt=""><a class="nome" href="#animehero">Anime Hero Collection</a><span class="estado">Mod, versão 1.8</span><a class="ir" href="https://discord.gg/rkUXChxPr" aria-label="Entrar no Discord do Anime Hero Collection">Discord</a></li>
       </ul>
     </div>
   </div>
@@ -302,44 +298,27 @@ video { display: block; width: 100%; height: auto; background: #0c120e; }
 
 </main>
 
-<div class="arquivo">
+<div class="mod">
   <section class="grupo largura">
-    <h2>Arquivo</h2>
-    <p>Projetos parados, guardados para lembrar de onde vieram os outros.</p>
+    <h2>Mod</h2>
+    <p>Feito em cima do jogo de outra pessoa, por gosto.</p>
 
-    <article class="jogo" id="runner">
+    <article class="jogo" id="animehero">
       <div class="tela">
-        <video src="midia/runner.mp4" poster="midia/runner.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Infinite Runner 2D: o protótipo com o cachorro branco e blocos coloridos"></video>
+        <video src="midia/animehero.mp4" poster="midia/animehero.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Vídeo de Anime Hero Collection: Velonica, de Bleach, com o Star Power preto e cinza"></video>
       </div>
       <div>
-        <h3>Infinite Runner 2D</h3>
-        <p class="tipo">Protótipo de corrida, abril de 2026</p>
-        <p class="conta">O cachorro branco pula blocos coloridos e pega moedas, com arte provisória. Foi daqui que nasceu o Perrone.</p>
+        <h3>Anime Hero Collection</h3>
+        <p class="tipo">Mod de Guitar Hero III para PC, 1 ou 2 jogadores</p>
+        <p class="conta">Os Anime Hero do PS2 reunidos no PC, em HD. Tem a carreira do Anime Hero 5, 69 músicas bônus e as músicas dos quatro primeiros para baixar. Os músicos e a plateia vestem roupas de anime, a letra aparece na tela em 113 músicas e tudo está em português.</p>
         <dl class="ficha">
-          <dt>Status</dt><dd><b>Parado</b>. Virou outro jogo.</dd>
+          <dt>Status</dt><dd><b>Versão 1.8</b>, de 30/12/2026. Guias, novidades e suporte ficam no Discord.</dd>
+          <dt>Falta</dt><dd>Testar o online com duas pessoas em casas diferentes.</dd>
         </dl>
         <div class="acoes">
-          <a class="botao vai" href="#perrone">Ver o Perrone</a>
+          <a class="botao vai" href="https://discord.gg/rkUXChxPr">Entrar no Discord</a>
         </div>
-      </div>
-    </article>
-
-    <article class="jogo" id="velha">
-      <div class="sem-video">
-        <div class="velha" aria-hidden="true"><i>X</i><i></i><i>O</i><i></i><i>X</i><i></i><i>O</i><i></i><i>X</i></div>
-        <p>Sem vídeo: o jogo não tem página no ar e depende de um serviço da Marvel para carregar os heróis.</p>
-      </div>
-      <div>
-        <h3>Jogo da velha Marvel</h3>
-        <p class="tipo">Jogo da velha para 2 jogadores, janeiro de 2020</p>
-        <p class="conta">Duas pessoas no mesmo computador: cada uma digita o nome de um herói da Marvel, aparece a foto dele e o placar conta as vitórias. Fiz em Angular para um desafio de front-end.</p>
-        <dl class="ficha">
-          <dt>Status</dt><dd><b>Parado</b> desde 2020.</dd>
-          <dt>Onde</dt><dd>Só o código, aberto no GitHub.</dd>
-        </dl>
-        <div class="acoes">
-          <a class="botao vai" href="https://github.com/calosguilherme/jogo-da-velha">Ver o código</a>
-        </div>
+        <p class="nota">Mods originais de PS2 por Marinner, versão de PC por mim. Projeto de fã, sem ligação com as donas do Guitar Hero.</p>
       </div>
     </article>
   </section>
