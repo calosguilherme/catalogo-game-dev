@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://calosguilherme.github.io/catalogo-game-dev/midia/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://calosguilherme.github.io/catalogo-game-dev/">
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icone-celular.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500;700&display=swap">
@@ -42,10 +43,65 @@ button { cursor: pointer; }
 .largura { width: min(1240px, 100% - 48px); margin-inline: auto; }
 
 /* banner */
-.banner { position: relative; height: clamp(300px, 43vw, 600px); overflow: hidden; background: #5c7cb4 url(midia/banner/cenario.png) 50% 100% / cover; }
-.banner h1 { position: absolute; inset: 7% 0 auto; text-align: center; font-size: 0; }
-.banner h1 img { width: min(86vw, 54vw + 90px, 800px); height: auto; }
-.corre { position: absolute; bottom: 1.5%; left: 0; animation: atravessa 15s linear infinite; }
+.banner { --alto: clamp(290px, 40vw, 640px); position: relative; height: calc(var(--alto) + var(--terra)); --terra: 90px; overflow: hidden; background: #3d5c9a; }
+.cena { position: absolute; bottom: var(--terra); left: 50%; width: max(100%, calc(var(--alto) * 2.2222)); aspect-ratio: 2400 / 1080; transform: translateX(-50%); background: url(midia/banner/cenario.png) 0 0 / 100% 100%; }
+.banner h1 { position: absolute; z-index: 1; inset: calc(var(--alto) * .06) 0 auto; text-align: center; font-size: 0; }
+.banner h1 img { width: min(48vw + 46px, 730px); height: auto; }
+
+/* um de cada jogo; --x, --y e --w em pixels do cenário (1200 x 540), --q é o número de quadros */
+.cena i, .ceu i, .solo i { position: absolute; background: 0 0 / calc(var(--q) * 100%) 100% no-repeat; image-rendering: pixelated; animation: quadros var(--t, 1.1s) steps(var(--q), jump-none) infinite; }
+.cena i { left: calc(var(--x) / 12 * 1%); bottom: calc((540 - var(--y)) / 5.4 * 1%); width: calc(var(--w) / 12 * 1%); aspect-ratio: var(--w) / var(--h); translate: -50% 0; transform-origin: 50% 100%; }
+@keyframes quadros { to { background-position-x: 100%; } }
+.cena .mala { --x: 316; --y: 452; --w: 86; --h: 82; --q: 1; animation: none; overflow: hidden; }
+.cena .mala::before { content: ""; position: absolute; inset: 0 0 -8%; background: url(midia/banner/elenco/mala.png) 50% 0 / 100% auto no-repeat; animation: boia 3.4s ease-in-out infinite; }
+.cena .mala::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: repeating-linear-gradient(90deg, #ffeec8 0 9px, #8ec3c4 9px 15px); }
+.cena .danca { --x: 478; --y: 505; --w: 82; --h: 96; --q: 6; background-image: url(midia/banner/elenco/danca.png); }
+.cena .kae { --x: 556; --y: 512; --w: 37; --h: 72; --q: 4; background-image: url(midia/banner/elenco/kae.png); }
+.cena .xerife { --x: 632; --y: 508; --w: 67; --h: 102; --q: 2; background-image: url(midia/banner/elenco/xerife.png); }
+.cena .dev_caixa { --x: 694; --y: 428; --w: 28; --h: 48; --q: 2; background-image: url(midia/banner/elenco/dev_caixa.png); }
+.cena .dev_ext { --x: 750; --y: 428; --w: 32; --h: 48; --q: 2; background-image: url(midia/banner/elenco/dev_ext.png); }
+.cena .dev_cafe { --x: 806; --y: 428; --w: 28; --h: 48; --q: 2; background-image: url(midia/banner/elenco/dev_cafe.png); }
+.cena .dev_festa { --x: 882; --y: 421; --w: 39; --h: 56; --q: 2; background-image: url(midia/banner/elenco/dev_festa.png); }
+.cena .lobo { --x: 1000; --y: 516; --w: 78; --h: 110; --q: 2; background-image: url(midia/banner/elenco/lobo.png); }
+.cena .danca { --t: .9s; } .cena .kae { --t: 1.4s; } .cena .xerife { --t: 1.5s; } .cena .lobo { --t: 1.3s; } .cena .dev_festa { --t: .7s; } .cena .dev_ext { --t: 1.7s; } .cena .dev_cafe { --t: 2.6s; }
+/* a mala boia no mar, com a água cobrindo o fundo dela */
+@keyframes boia { from, to { transform: translateY(2%) rotate(-1.5deg); } 50% { transform: translateY(8%) rotate(2deg); } }
+.ceu { position: absolute; right: 3%; top: calc(var(--alto) * .07); width: 210px; height: 158px; animation: boia 7s ease-in-out infinite; }
+.ceu .bruxa { left: 44px; bottom: 26px; width: 117px; height: 118px; --q: 2; --t: .8s; background-image: url(midia/banner/elenco/bruxa.png); }
+.ceu .nuvem { left: 0; bottom: 0; width: 210px; height: 49px; --q: 1; animation: none; background-image: url(midia/banner/elenco/nuvem.png); }
+.ceu b { position: absolute; left: 150px; top: 44px; font: 400 26px/1 var(--pixel); color: var(--creme); text-shadow: 2px 2px 0 var(--tinta); opacity: 0; animation: nota 2.4s linear infinite; }
+.ceu b + b { left: 28px; animation-delay: -1.2s; }
+@keyframes nota { 15% { opacity: 1; } 100% { transform: translate(14px, -52px); opacity: 0; } }
+
+@media (max-width: 1200px) { .ceu { transform-origin: 100% 0; scale: .8; right: 1%; } }
+@media (max-width: 900px) { .ceu { scale: .6; } }
+@media (min-width: 1700px) { .ceu { right: 20%; } }
+@media (min-width: 2000px) { .banner { --alto: 700px; } .banner h1 img { width: 600px; } }
+@media (max-width: 700px) {
+  .banner h1 img { width: min(86vw, 30vw + 150px); }
+  .cena i, .ceu i { image-rendering: auto; } .cena i { scale: 1.3; }
+  .cena .danca { --x: 448; } .cena .xerife { --x: 640; } .cena .mala { --x: 318; } .cena .dev_festa { --x: 864; } .cena .lobo { --x: 906; --y: 530; scale: 1.1; }
+  .ceu { transform-origin: 100% 100%; scale: .4; right: calc(50% - var(--alto) * .635); top: auto; bottom: calc(var(--terra) + var(--alto) * .35); }
+}
+@media (min-width: 480px) and (max-width: 700px) { .ceu { right: calc(50% - var(--alto) * .635 - 44px); bottom: calc(var(--terra) + var(--alto) * .3); } }
+
+/* terra: cada tatu abre um túnel por onde passa */
+.solo { position: absolute; inset: auto 0 0; height: var(--terra); background: url(midia/banner/elenco/terra.png) 50% 0 / 480px 90px; image-rendering: pixelated; }
+.solo::after { content: ""; position: absolute; inset: 80% 0 0; background: linear-gradient(#0000, var(--noite)); }
+.solo span { position: absolute; left: 0; right: 0; height: 26px; background: url(midia/banner/elenco/tunel.png) 0 0 / 480px 29px; animation: cava 26s linear infinite; }
+.solo .a { top: 11px; } .solo .b { top: 48px; animation-name: cava2; animation-duration: 31s; animation-delay: -12s; }
+.solo div { position: absolute; left: 0; width: 100%; animation: anda 26s linear infinite; }
+.solo div + div, .solo .vb { animation-name: anda2; animation-duration: 31s; animation-delay: -12s; }
+.solo i { --q: 2; --t: .34s; width: 38px; height: 38px; left: -30px; }
+.solo .va { top: 2px; } .solo .vb { top: 39px; }
+.solo .va i { background-image: url(midia/banner/elenco/tatu1.png); }
+.solo .vb i { left: -8px; background-image: url(midia/banner/elenco/tatu2.png); }
+@keyframes cava { from { clip-path: inset(0 100% 0 0); opacity: 1; } 92% { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes cava2 { from { clip-path: inset(0 0 0 100%); opacity: 1; } 92% { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes anda { from { transform: none; } 92% { transform: translateX(100%); } to { transform: translateX(calc(100% + 60px)); } }
+@keyframes anda2 { from { transform: translateX(100%); } 92% { transform: none; } to { transform: translateX(-60px); } }
+
+.corre { position: absolute; z-index: 1; bottom: calc(var(--terra) - 4px); left: 0; animation: atravessa 15s linear infinite; }
 .corre i { position: absolute; bottom: 0; aspect-ratio: 148 / 104; background-size: 600% 100%; animation: pata .52s steps(6) infinite; }
 .corre .p { left: 0; width: clamp(104px, 14vw, 200px); background-image: url(midia/banner/perrone.png); }
 .corre .f1 { left: clamp(-190px, -13vw, -96px); width: clamp(92px, 12vw, 172px); background-image: url(midia/banner/filhote1.png); animation-duration: .4s; }
@@ -155,7 +211,8 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
   footer a { margin: 0 20px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .corre { animation: none; left: 24%; } .corre i { animation: none; } .caixa { transition: none; } dialog[open] { animation: none; }
+  .banner *, .banner *::before { animation: none !important; } .solo .va { transform: translateX(38%); } .solo .a { clip-path: inset(0 62% 0 0); } .solo .vb { transform: translateX(70%); } .solo .b { clip-path: inset(0 0 0 70%); }
+  .corre { left: 24%; } .corre i { animation: none; } .caixa { transition: none; } dialog[open] { animation: none; }
 }
 </style>
 </head>
@@ -163,6 +220,9 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
 
 <header class="banner">
   <h1><img src="midia/banner/letreiro.png" width="1437" height="609" alt="Catálogo de jogos"></h1>
+  <div class="cena" aria-hidden="true"><i class="mala"></i><i class="dev_caixa"></i><i class="dev_ext"></i><i class="dev_cafe"></i><i class="dev_festa"></i><i class="danca"></i><i class="kae"></i><i class="xerife"></i><i class="lobo"></i></div>
+  <div class="ceu" aria-hidden="true"><b>&#9834;</b><b>&#9835;</b><i class="bruxa"></i><i class="nuvem"></i></div>
+  <div class="solo" aria-hidden="true"><span class="a"></span><span class="b"></span><div class="va"><i></i></div><div class="vb"><i></i></div></div>
   <div class="corre" aria-hidden="true"><i class="f2"></i><i class="f1"></i><i class="p"></i></div>
 </header>
 
