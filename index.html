@@ -302,6 +302,8 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
 
   // janela do jogo: o endereço guarda qual está aberto, então dá para mandar o link de um jogo
   const janela = $('janela')
+  // para de baixar o vídeo que saiu da tela, senão ele disputa a internet com o próximo
+  const solta = () => { const v = janela.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load() } }
   const mostra = () => {
     const j = lista.find(j => '#' + j.id === location.hash)
     if (!j) { if (janela.open) janela.close(); return }
@@ -310,6 +312,7 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
     const linhas = [['Jogadores', j.jogadores], ['Status', j.status], ['Atenção', j.atencao], ['Onde', j.onde], ['O que falta', j.falta], ['Atualizado', dia(j.atualizado).toLocaleDateString('pt-BR')]].filter(l => l[1])
     const texto = `<p class="texto">${j.texto}</p>`
     const mexe = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    solta()
     janela.innerHTML = `<button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z"/></svg></button>
       <div class="ficha${j.emPe ? ' pe' : ''}"><div><div class="tela${j.emPe ? ' pe' : ''}"><video src="midia/${j.id}.mp4" poster="midia/${j.id}.jpg" width="${j.emPe ? 480 : 960}" height="${j.emPe ? 1038 : 540}" ${mexe ? 'autoplay' : ''} muted loop playsinline controls aria-label="Vídeo de ${j.nome}, sem som"></video></div>${j.emPe ? '' : texto}</div>
       <div class="lado"><div class="cab"><h2 id="titulo">${j.completo ?? j.nome}</h2><p class="linha"><span>${j.genero}</span>${sit(j)}</p></div>${j.emPe ? texto : ''}
@@ -344,7 +347,7 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
   $('lista').onclick = e => { const li = e.target.closest('li'); if (li && !document.querySelector('.abertura')) abre(li) }
   janela.onclick = e => { if (e.target === janela) janela.close() }
   janela.onclose = () => {
-    const id = location.hash.slice(1); janela.innerHTML = ''
+    const id = location.hash.slice(1); solta(); janela.innerHTML = ''
     if (id) history.replaceState(null, '', location.pathname + location.search)
     document.querySelector(`[data-id="${id}"] button`)?.focus({ preventScroll: true })
   }
