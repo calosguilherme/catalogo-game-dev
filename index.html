@@ -118,8 +118,13 @@ button { cursor: pointer; }
 .filtros input::placeholder { color: var(--fraca); opacity: 1; }
 .filtros input:hover, .filtros select:hover, .conta select:hover { background-color: #392d50; }
 .conta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; color: var(--fraca); }
-.conta label { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 14px; color: var(--fraca); }
-.conta select { height: 44px; width: 196px; }
+.ordem { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.ordem label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.conta select { height: 44px; width: 108px; }
+#sentido { display: flex; align-items: center; gap: 10px; height: 44px; width: 164px; padding: 0 16px; border: 0; background: var(--placa); color: var(--creme); font-size: 16px; clip-path: var(--canto); outline-offset: -3px; cursor: pointer; white-space: nowrap; }
+#sentido:hover { background: #392d50; }
+#sentido svg { fill: var(--sol); flex: none; transition: transform .2s; }
+#sentido.sobe svg { transform: rotate(180deg); }
 .limpa { min-height: 44px; border: 0; background: none; color: var(--sol); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding: 0; }
 
 /* capas */
@@ -208,7 +213,8 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
   .largura { width: calc(100% - 32px); }
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 22px; }
   .filtros label:last-child { grid-column: 1 / -1; }
-  .conta label { gap: 8px; } .conta select { width: 168px; }
+  .ordem { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 8px; }
+  .ordem label { display: grid; gap: 6px; } .conta select, #sentido { width: 100%; height: 50px; }
   .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
   .lista b { font-size: 28px; margin-top: 10px; }
   .lista .linha { font-size: 14px; }
@@ -237,7 +243,7 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
     <label>Disponibilidade <select id="situacao"><option value="">Todas</option><option>No ar</option><option>Em testes</option><option>No Discord</option></select></label>
     <label>Atualização <select id="quando"><option value="">Qualquer data</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label>
   </form>
-  <div class="conta"><p id="conta" role="status"></p><button class="limpa" id="limpa" type="button" hidden>Limpar filtros</button><label>Ordenar por <select id="ordem" autocomplete="off"><option value="data">Mais recentes</option><option value="nome">Nome (A a Z)</option></select></label></div>
+  <div class="conta"><p id="conta" role="status"></p><button class="limpa" id="limpa" type="button" hidden>Limpar filtros</button><div class="ordem"><label>Ordenar por <select id="ordem" autocomplete="off"><option value="data">Data</option><option value="nome">Nome</option></select></label><button id="sentido" type="button"><svg viewBox="0 0 9 9" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v5h3v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5h3z"/></svg><span></span></button></div></div>
   <ul class="lista" id="lista"></ul>
   <p class="nada" id="nada" hidden>Nenhum jogo combina com esses filtros.</p>
   <noscript><p class="nada">Para ver os jogos, ative o JavaScript ou visite <a href="https://calosguilherme.itch.io">calosguilherme.itch.io</a>.</p></noscript>
@@ -275,13 +281,20 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
     $('conta').textContent = filtrado ? `${v} de ${lista.length} jogos` : `${lista.length} jogos`
     $('limpa').hidden = !filtrado; $('nada').hidden = v > 0; $('lista').hidden = !v
   }
+  // data começa pelos mais recentes e nome por A a Z; o botão inverte
+  let sobe = false
   const ordena = () => {
     const nome = $('ordem').value === 'nome'
-    const em = [...lista].sort((a, b) => nome ? a.nome.localeCompare(b.nome, 'pt') : 0)
-    for (const j of em) $('lista').append($('lista').querySelector(`[data-id="${j.id}"]`))
+    const em = nome ? [...lista].sort((a, b) => a.nome.localeCompare(b.nome, 'pt')) : [...lista]
+    if (sobe !== nome) em.reverse()
+    $('lista').append(...em.map(j => $('lista').querySelector(`[data-id="${j.id}"]`)))
+    $('sentido').className = sobe ? 'sobe' : ''
+    $('sentido').lastChild.textContent = nome ? (sobe ? 'A a Z' : 'Z a A') : (sobe ? 'Mais antigos' : 'Mais recentes')
   }
-  $('ordem').addEventListener('change', ordena)
-  ordena()
+  const troca = () => { sobe = $('ordem').value === 'nome'; ordena() }
+  $('ordem').addEventListener('change', troca)
+  $('sentido').onclick = () => { sobe = !sobe; ordena() }
+  troca()
   $('filtros').addEventListener('input', filtra)
   $('filtros').addEventListener('submit', e => e.preventDefault())
   $('limpa').onclick = () => { $('filtros').reset(); filtra(); $('nome').focus() }
