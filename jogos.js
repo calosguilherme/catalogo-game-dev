@@ -1,8 +1,9 @@
 // Os jogos do catálogo. Para atualizar o site, mude só este arquivo.
-// "atualizado" decide a ordem na página. "situacao" pode ser: No ar, Em testes ou No Discord. "versao" é opcional e aparece entre parênteses ao lado da situação.
+// A data vem sozinha do repositório em "repo" (veja datas.js). "atualizado" só vale para jogo sem "repo" ou enquanto a data não chega. Para fixar uma data à mão, tire o "repo".
+// "situacao" pode ser: No ar, Em testes ou No Discord. "versao" é opcional e aparece entre parênteses ao lado da situação.
 const JOGOS = [
   {
-    id: 'maracutaia', nome: 'Maracutaia', completo: 'Maracutaia: A Mata Encantada',
+    id: 'maracutaia', repo: 'Maracutaia', nome: 'Maracutaia', completo: 'Maracutaia: A Mata Encantada',
     genero: 'Cartas e blefe', situacao: 'No ar', atualizado: '2026-12-28',
     jogadores: '1 a 10, sozinho ou online',
     texto: 'Você diz que tem um Mito do folclore brasileiro e usa o poder dele. Pode ser verdade ou mentira, e quem duvidar errado paga. Dá para jogar online com amigos e bots, em duelo contra os Sete Mentirosos ou no modo história, com 20 desafios.',
@@ -12,7 +13,7 @@ const JOGOS = [
     nota: 'O servidor é gratuito e dorme quando ninguém usa: a primeira abertura pode levar uns 20 segundos.',
   },
   {
-    id: 'sheriff', nome: 'Sheriff of Nottingham Online',
+    id: 'sheriff', repo: 'sheriff', nome: 'Sheriff of Nottingham Online',
     genero: 'Cartas e blefe', situacao: 'No ar', atualizado: '2026-12-30',
     jogadores: '3 a 6, online',
     texto: 'Cada mercador enche a bolsa, declara o que leva e torce para o xerife acreditar. O xerife pode abrir a bolsa, aceitar suborno ou deixar passar. É a minha adaptação para navegador do jogo de tabuleiro, feita para jogar com amigos à distância.',
@@ -22,7 +23,7 @@ const JOGOS = [
     nota: 'A primeira abertura pode levar uns 20 segundos. Projeto de fã, sem ligação com a editora do jogo de tabuleiro.',
   },
   {
-    id: 'overcoded', nome: 'Overcoded',
+    id: 'overcoded', repo: 'overcoded', nome: 'Overcoded',
     genero: 'Cooperativo', situacao: 'No ar', atualizado: '2026-09-25',
     jogadores: '1 a 4, no mesmo PC ou online',
     texto: 'Uma cozinha maluca no estilo Overcooked, só que numa fábrica de software: pegue o requisito, programe, junte no container e mande para produção antes do prazo. Tem os modos Sprint, Plantão, Hora-Extra e Guerra de Startups.',
@@ -32,7 +33,7 @@ const JOGOS = [
     nota: 'O servidor é gratuito e dorme quando ninguém usa: a primeira abertura pode levar uns 20 segundos.',
   },
   {
-    id: 'tatu', nome: 'TatuDoJunto',
+    id: 'tatu', repo: 'tatudojunto', nome: 'TatuDoJunto',
     genero: 'Quebra-cabeça', situacao: 'No ar', atualizado: '2026-12-12',
     jogadores: '1 ou 2',
     texto: 'Tuts e Tata são dois tatus cavando o mesmo subsolo, cada um no seu canto. O buraco que um abre ajuda ou atrapalha o outro, e os dois precisam chegar ao túnel. São dez fases e uma secreta. Fiz para a Piauindie Game Jam 2026.',
@@ -41,7 +42,7 @@ const JOGOS = [
     link: 'https://calosguilherme.itch.io/tatudojunto', botao: 'Jogar no itch.io',
   },
   {
-    id: 'mala', nome: 'Mala de Última Hora', emPe: true,
+    id: 'mala', repo: 'mala-de-ultima-hora', nome: 'Mala de Última Hora', emPe: true,
     genero: 'Quebra-cabeça', situacao: 'No ar', atualizado: '2026-12-27',
     jogadores: '1',
     texto: 'A viagem é agora e os livros estão empilhados: toque na ordem certa para cada um cair na mala da sua cor antes de a prateleira encher. São 48 fases em seis capítulos, com novela entre elas, cruzadinhas, coleção e um modo sem fim. Nasceu como um presente.',
@@ -50,7 +51,7 @@ const JOGOS = [
     link: 'https://calosguilherme.github.io/mala-de-ultima-hora/', botao: 'Jogar agora',
   },
   {
-    id: 'batida', nome: 'Batida Capixaba', completo: 'Batida Capixaba: A Promessa',
+    id: 'batida', repo: 'batidacapixaba', nome: 'Batida Capixaba', completo: 'Batida Capixaba: A Promessa',
     genero: 'Ritmo', situacao: 'No ar', versao: 'versão antiga', atualizado: '2026-12-27',
     jogadores: '1',
     texto: 'O congo capixaba em cinco pistas: tambor, casaca, chocalho, canto e cuíca. A campanha tem sete atos e acompanha Kaê, Mada e o avô até a festa. Tem desafios fora da campanha e textos em nove idiomas.',
@@ -60,7 +61,7 @@ const JOGOS = [
     nota: 'O link abre a primeira versão, feita para navegador, sem a campanha A Promessa. O vídeo mostra a atual.',
   },
   {
-    id: 'perrone', nome: 'Perrone: Virtue Runner',
+    id: 'perrone', repo: 'perrone-virtue-runner', nome: 'Perrone: Virtue Runner',
     genero: 'Corrida', situacao: 'Em testes', atualizado: '2026-12-29',
     jogadores: '1',
     texto: 'O Perrone corre do mar até a montanha de Fundão para resgatar 94 filhotes, usando as virtudes que aprende com os amigos. São 20 fases, cinco chefes, dois finais, canil, loja e o modo Infinito, em português, inglês e espanhol.',

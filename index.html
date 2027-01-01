@@ -257,10 +257,11 @@ footer a { display: inline-block; padding: 10px 0; margin-left: 20px; color: var
 <dialog id="janela" aria-labelledby="titulo"></dialog>
 
 <script src="jogos.js"></script>
+<script src="datas.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id)
-  const lista = [...JOGOS].sort((a, b) => b.atualizado.localeCompare(a.atualizado))
+  const lista = JOGOS.map(j => ({ ...j, atualizado: (j.repo && typeof DATAS === 'object' && DATAS[j.id]) || j.atualizado })).sort((a, b) => b.atualizado.localeCompare(a.atualizado))
   const dia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d) }
   const liso = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   const sit = j => `<span class="sit ${{ 'Em testes': 'testes', 'No Discord': 'discord' }[j.situacao] ?? ''}">${j.situacao}${j.versao ? ` (${j.versao})` : ''}</span>`

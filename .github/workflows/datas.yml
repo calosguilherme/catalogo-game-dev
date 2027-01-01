@@ -1,0 +1,39 @@
+name: Datas dos jogos
+on:
+  schedule:
+    - cron: '17 9 * * *' # todo dia, por volta das 6h17 de Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [jogos.js, ferramentas/datas.mjs, .github/workflows/datas.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency: datas
+jobs:
+  datas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ler a data de cada jogo
+        id: ler
+        continue-on-error: true
+        env:
+          CHAVE_JOGOS: ${{ secrets.CHAVE_JOGOS }}
+        run: node ferramentas/datas.mjs
+      - name: Gravar e atualizar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add datas.js
+          git diff --cached --quiet && { echo "Nenhuma data mudou."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza as datas dos jogos"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Avisar se algum jogo não respondeu
+        if: steps.ler.outcome == 'failure'
+        run: exit 1
