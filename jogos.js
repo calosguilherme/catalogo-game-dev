@@ -70,7 +70,7 @@ const JOGOS = [
     nota: 'Ainda não tem link para jogar. Quando sair, ele aparece aqui.',
   },
   {
-    id: 'animehero', nome: 'Anime Hero Collection',
+    id: 'animehero', repo: 'tools-animeherocolection', nome: 'Anime Hero Collection',
     genero: 'Ritmo', situacao: 'No Discord', atualizado: '2026-12-30',
     jogadores: '1 ou 2',
     texto: 'Mod de Guitar Hero III para PC, com os Anime Hero do PS2 reunidos e em HD. Tem a carreira do Anime Hero 5, 69 músicas bônus e as músicas dos quatro primeiros para baixar. Os músicos e a plateia vestem roupas de anime, a letra aparece na tela em 113 músicas e tudo está em português.',
