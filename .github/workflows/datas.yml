@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [jogos.js, ferramentas/datas.mjs, .github/workflows/datas.yml]
+    paths: [jogos.js, datas.js, ferramentas/datas.mjs, .github/workflows/datas.yml]
 permissions:
   contents: write
   pages: write
